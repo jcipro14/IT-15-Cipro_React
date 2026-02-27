@@ -1,0 +1,368 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Valorant Color Palette */
+  --val-red: #ff4655;
+  --val-dark: #0f1923;
+  --val-panel: #1f2326;
+  --val-green: #00ff87;
+  --val-white: #ece8e1;
+  --val-gray: #8b97a3;
+  --val-border: rgba(236, 232, 225, 0.1);
+  
+  --clip-corner: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+  --clip-corner-reverse: polygon(15px 0, 100% 0, 100% 100%, 0 100%, 0 15px);
+}
+
+.val-dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--val-dark);
+  font-family: 'Rajdhani', sans-serif;
+  color: var(--val-white);
+  text-transform: uppercase;
+  background-image: 
+    linear-gradient(rgba(15, 25, 35, 0.95), rgba(15, 25, 35, 0.95)),
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px; /* Tech grid background */
+}
+
+/* Sidebar Styling */
+.val-sidebar {
+  width: 280px;
+  background-color: var(--val-panel);
+  border-right: 1px solid var(--val-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem 1.5rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-shadow: 5px 0 20px rgba(0,0,0,0.5);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 3rem;
+  padding-left: 0.5rem;
+}
+
+.logo-icon {
+  background: var(--val-red);
+  color: var(--val-white);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.5rem;
+  clip-path: var(--clip-corner-reverse);
+}
+
+.sidebar-logo span {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--val-gray);
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  transition: all 0.2s ease;
+  position: relative;
+  letter-spacing: 1px;
+}
+
+.nav-decor {
+  width: 4px;
+  height: 0;
+  background-color: var(--val-red);
+  position: absolute;
+  left: 0;
+  transition: height 0.2s ease;
+}
+
+.nav-item:hover {
+  color: var(--val-white);
+  background-color: rgba(255, 255, 255, 0.05);
+  padding-left: 1.5rem;
+}
+
+.nav-item.active {
+  background-color: var(--val-red);
+  color: var(--val-white);
+  clip-path: var(--clip-corner);
+}
+
+.nav-item.active .nav-decor {
+  height: 100%;
+  background-color: var(--val-dark);
+}
+
+/* Valorant Buttons */
+.val-btn {
+  width: 100%;
+  padding: 1rem;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+  clip-path: var(--clip-corner);
+}
+
+.val-btn-outline {
+  background: transparent;
+  color: var(--val-white);
+  border: 1px solid var(--val-border);
+}
+
+.val-btn-outline:hover {
+  background: var(--val-red);
+  border-color: var(--val-red);
+  color: var(--val-white);
+}
+
+/* Main Content */
+.val-main-content {
+  flex: 1;
+  padding: 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.val-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--val-border);
+  padding-bottom: 1rem;
+}
+
+.system-status {
+  font-size: 0.8rem;
+  color: var(--val-green);
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.header-title h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0;
+  color: var(--val-white);
+}
+
+.header-title p {
+  color: var(--val-gray);
+  font-size: 1.1rem;
+  margin-top: 4px;
+}
+
+.val-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.notifications {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--val-gray);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.ping-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--val-red);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--val-red);
+}
+
+.user-info {
+  text-align: right;
+  line-height: 1.1;
+}
+
+.user-info span {
+  display: block;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+.user-info small {
+  color: var(--val-green);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+
+.val-avatar {
+  width: 50px;
+  height: 50px;
+  background-color: var(--val-red);
+  color: var(--val-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  clip-path: var(--clip-corner);
+}
+
+/* Stats Grid */
+.val-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.val-stat-card {
+  background: var(--val-panel);
+  padding: 1.5rem;
+  position: relative;
+  border: 1px solid var(--val-border);
+  clip-path: var(--clip-corner);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.val-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--val-red);
+}
+
+.card-corner-cut {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 3px;
+  background-color: var(--val-red);
+}
+
+.stat-header {
+  color: var(--val-gray);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--val-white);
+}
+
+.stat-change {
+  color: var(--val-green);
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.stat-period {
+  color: var(--val-gray);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+/* Charts Area */
+.val-dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+.val-chart-box {
+  background: var(--val-panel);
+  padding: 2rem;
+  border: 1px solid var(--val-border);
+  position: relative;
+}
+
+.val-chart-box::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 30px;
+  height: 30px;
+  border-top: 2px solid var(--val-white);
+  border-left: 2px solid var(--val-white);
+}
+
+.box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.box-header h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--val-white);
+}
+
+.val-link-btn {
+  background: transparent;
+  border: none;
+  color: var(--val-red);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.val-link-btn:hover {
+  color: var(--val-white);
+}
+
+.val-chart-placeholder {
+  height: 250px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 70, 85, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--val-red);
+  position: relative;
+  overflow: hidden;
+}
+
+.grid-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: linear-gradient(var(--val-red) 1px, transparent 1px), linear-gradient(90deg, var(--val-red) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.05;
+}
+
+.val-skeleton {
+  height: 40px;
+  background: rgba(255, 255, 255, 0.03);
+  margin-bottom: 12px;
+  border-left: 3px solid var(--val-gray);
+}

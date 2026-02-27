@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');
+
+
+
+:root {
+  /* Valorant Color Palette */
+  --val-red: #ff4655;
+  --val-dark: #0f1923;
+  --val-panel: #1f2326;
+  --val-green: #00ff87;
+  --val-white: #ece8e1;
+  --val-gray: #8b97a3;
+  --val-border: rgba(236, 232, 225, 0.1);
+  
+  --clip-corner: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+  --clip-corner-large: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
+}
+
+/* Tactical Background */
+.val-login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--val-dark);
+  font-family: 'Rajdhani', sans-serif;
+  color: var(--val-white);
+  text-transform: uppercase;
+  
+  /* Tech Grid Background */
+  background-image: 
+    linear-gradient(rgba(15, 25, 35, 0.95), rgba(15, 25, 35, 0.95)),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Base Form Panel */
+.val-login-form {
+  background: var(--val-panel);
+  padding: 3rem 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  border: 1px solid var(--val-border);
+  clip-path: var(--clip-corner-large);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* The iconic top-right cutoff strip */
+.form-corner-cut {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 4px;
+  background-color: var(--val-red);
+}
+
+.system-status {
+  font-size: 0.85rem;
+  color: var(--val-green);
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.val-login-form h2 {
+  margin-bottom: 0.5rem;
+  color: var(--val-white);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.val-login-form p {
+  margin-bottom: 2.5rem;
+  color: var(--val-gray);
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+/* Tactical Input Fields */
+.val-input-group {
+  margin-bottom: 1.5rem;
+}
+
+.val-input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--val-gray);
+  letter-spacing: 2px;
+}
+
+.val-input-group input {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--val-border);
+  background-color: rgba(0, 0, 0, 0.2);
+  color: var(--val-white);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+/* Focus States */
+.val-input-group input:focus {
+  outline: none;
+  border-color: var(--val-red);
+  background-color: rgba(255, 70, 85, 0.05);
+  box-shadow: inset 4px 0 0 var(--val-red);
+}
+
+.val-input-group input::placeholder {
+  color: rgba(139, 151, 163, 0.4);
+}
+
+/* Valorant Primary Button */
+.val-auth-btn {
+  width: 100%;
+  padding: 1.2rem;
+  margin-top: 1rem;
+  background-color: var(--val-red);
+  color: var(--val-white);
+  border: none;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+  clip-path: var(--clip-corner);
+}
+
+.val-auth-btn:hover {
+  background-color: #ff5e6b;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 70, 85, 0.2);
+}
+
+.val-auth-btn:active {
+  transform: translateY(0);
+}
+
+/* Footer Links */
+.val-form-footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--val-gray);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.val-form-footer a {
+  color: var(--val-red);
+  text-decoration: none;
+  margin-left: 8px;
+  transition: color 0.2s;
+}
+
+.val-form-footer a:hover {
+  color: var(--val-white);
+  text-decoration: underline;
+}
