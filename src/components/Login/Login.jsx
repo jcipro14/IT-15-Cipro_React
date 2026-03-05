@@ -34,9 +34,9 @@ const Login = () => {
           <label htmlFor="email">[ EMAIL IDENTIFIER ]</label>
           <input
             type="email"
-            id="email"
+            id="JAYSON@RADIANITE.CORP"
             name="email"
-            placeholder="JAYSON@RADIANITE.CORP"
+            placeholder="Email"
             value={formData.email}
             onChange={handleChange}
             required
@@ -47,7 +47,7 @@ const Login = () => {
           <label htmlFor="password">[ CLEARANCE CODE ]</label>
           <input
             type="password"
-            id="password"
+            id="12345678"
             name="password"
             placeholder="••••••••"
             value={formData.password}

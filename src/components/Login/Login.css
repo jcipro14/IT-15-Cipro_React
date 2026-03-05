@@ -1,12 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');
-
-
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700;800&display=swap');
 
 :root {
   /* Valorant Color Palette */
   --val-red: #ff4655;
   --val-dark: #0f1923;
-  --val-panel: #1f2326;
+  --val-panel: rgba(31, 35, 38, 0.9); /* Slightly transparent for depth */
   --val-green: #00ff87;
   --val-white: #ece8e1;
   --val-gray: #8b97a3;
@@ -16,38 +14,82 @@
   --clip-corner-large: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
 }
 
-/* Tactical Background */
+/* 1. Reset */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--val-dark);
+  overflow-x: hidden;
+}
+
+/* 2. Full-Screen Background & Right-Side Graphics */
 .val-login-container {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
+  width: 100vw;
   min-height: 100vh;
+  padding-left: 10%;
   background-color: var(--val-dark);
   font-family: 'Rajdhani', sans-serif;
   color: var(--val-white);
   text-transform: uppercase;
+  position: relative;
+  box-sizing: border-box;
   
   /* Tech Grid Background */
   background-image: 
-    linear-gradient(rgba(15, 25, 35, 0.95), rgba(15, 25, 35, 0.95)),
+    linear-gradient(rgba(15, 25, 35, 0.85), rgba(15, 25, 35, 0.85)),
     linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-size: cover, 60px 60px, 60px 60px;
 }
 
-/* Base Form Panel */
+/* CSS-ONLY TRICK: Giant glowing "V" on the empty right side */
+.val-login-container::before {
+  content: 'V';
+  position: absolute;
+  right: 2%;
+  bottom: -5%;
+  font-size: 70vw;
+  font-weight: 800;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 70, 85, 0.05); /* Faint red outline */
+  z-index: 0;
+  pointer-events: none;
+  animation: pulseGlow 4s infinite alternate;
+}
+
+/* Red ambient glow light on the right side */
+.val-login-container::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 75% 50%, rgba(255, 70, 85, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 3. Base Form Panel - Slide In Animation */
 .val-login-form {
   background: var(--val-panel);
-  padding: 3rem 2.5rem;
+  padding: 3.5rem 2.5rem;
   width: 100%;
   max-width: 420px;
   position: relative;
-  border: 1px solid var(--val-border);
+  border-left: 4px solid var(--val-red);
   clip-path: var(--clip-corner-large);
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 30px 0 50px rgba(0, 0, 0, 0.6);
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  
+  /* Entry Animation */
+  animation: slideInRight 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 
-/* The iconic top-right cutoff strip */
 .form-corner-cut {
   position: absolute;
   top: 0;
@@ -63,6 +105,7 @@
   letter-spacing: 2px;
   margin-bottom: 0.5rem;
   font-weight: 600;
+  animation: flicker 3s infinite;
 }
 
 .val-login-form h2 {
@@ -76,96 +119,144 @@
 .val-login-form p {
   margin-bottom: 2.5rem;
   color: var(--val-gray);
-  font-size: 1rem;
+  font-size: 0.95rem;
   letter-spacing: 1px;
 }
 
-/* Tactical Input Fields */
+/* 4. Tactical Input Fields */
 .val-input-group {
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  position: relative;
 }
 
 .val-input-group label {
   display: block;
-  margin-bottom: 0.5rem;
-  font-size: 0.9rem;
-  font-weight: 600;
+  margin-bottom: 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 700;
   color: var(--val-gray);
   letter-spacing: 2px;
+  transition: color 0.3s;
 }
 
 .val-input-group input {
   width: 100%;
-  padding: 1rem;
-  border: 1px solid var(--val-border);
-  background-color: rgba(0, 0, 0, 0.2);
-  color: var(--val-white);
+  padding: 1.2rem;
+  border: 1px solid rgba(255,255,255,0.05);
+  background-color: rgba(232, 240, 254, 0.9);
+  color: #0f1923;
   font-family: 'Rajdhani', sans-serif;
   font-size: 1.1rem;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 1px;
-  transition: all 0.2s ease;
   box-sizing: border-box;
+  transition: all 0.3s ease;
 }
 
-/* Focus States */
+/* Input Focus Animations */
 .val-input-group input:focus {
   outline: none;
-  border-color: var(--val-red);
-  background-color: rgba(255, 70, 85, 0.05);
-  box-shadow: inset 4px 0 0 var(--val-red);
+  background-color: #fff;
+  border-left: 4px solid var(--val-red);
+  transform: translateX(5px);
+  box-shadow: 0 0 15px rgba(255, 70, 85, 0.2);
 }
 
-.val-input-group input::placeholder {
-  color: rgba(139, 151, 163, 0.4);
+.val-input-group input:focus + label {
+  color: var(--val-white);
 }
 
-/* Valorant Primary Button */
+/* 5. Valorant Primary Button */
 .val-auth-btn {
   width: 100%;
   padding: 1.2rem;
-  margin-top: 1rem;
   background-color: var(--val-red);
   color: var(--val-white);
   border: none;
   font-family: 'Rajdhani', sans-serif;
   font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: 2px;
+  font-weight: 800;
+  letter-spacing: 3px;
   cursor: pointer;
-  position: relative;
-  transition: all 0.2s;
   clip-path: var(--clip-corner);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Button Hover Shine/Expand Effect */
+.val-auth-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+  transform: skewX(-20deg);
+  transition: all 0.5s ease;
 }
 
 .val-auth-btn:hover {
   background-color: #ff5e6b;
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(255, 70, 85, 0.2);
+  box-shadow: 0 10px 20px rgba(255, 70, 85, 0.3);
+}
+
+.val-auth-btn:hover::before {
+  left: 150%;
 }
 
 .val-auth-btn:active {
-  transform: translateY(0);
+  transform: scale(0.98);
 }
 
-/* Footer Links */
 .val-form-footer {
   margin-top: 2rem;
   text-align: center;
-  font-size: 1rem;
+  font-size: 0.9rem;
   color: var(--val-gray);
   font-weight: 600;
   letter-spacing: 1px;
 }
 
-.val-form-footer a {
-  color: var(--val-red);
-  text-decoration: none;
+.val-form-footer a { 
+  color: var(--val-red); 
+  text-decoration: none; 
   margin-left: 8px;
-  transition: color 0.2s;
+  transition: color 0.2s, text-shadow 0.2s;
 }
 
-.val-form-footer a:hover {
+.val-form-footer a:hover { 
   color: var(--val-white);
-  text-decoration: underline;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+
+/* =========================================
+   KEYFRAME ANIMATIONS
+   ========================================= */
+
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0% { filter: brightness(1) drop-shadow(0 0 10px rgba(255, 70, 85, 0.02)); }
+  100% { filter: brightness(1.2) drop-shadow(0 0 20px rgba(255, 70, 85, 0.1)); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+  52% { opacity: 1; }
+  54% { opacity: 0.6; }
+  56% { opacity: 1; }
 }
